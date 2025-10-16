@@ -28,12 +28,9 @@ class AutoRun:
         self.boy = boy
 
     def enter(self, e):
-        # if right_down(e) or left_up(e):
-        #     self.boy.dir = self.boy.face_dir =1
-        # elif left_down(e) or right_up(e):
-        #     self.boy.dir = self.boy.face_dir = -1
         self.boy.wait_time = get_time()
-        a_down(e)
+        if a_down(e):
+            self.boy.dir = self.boy.face_dir = 1
         pass
 
     def exit(self, e):
@@ -138,9 +135,10 @@ class Boy:
             {
                 self.SLEEP: {space_down: self.IDLE},
                 self.IDLE: {left_up : self.RUN, right_up : self.RUN,
-                            left_down : self.RUN, right_down : self.RUN, time_out: self.SLEEP},
+                            left_down : self.RUN, right_down : self.RUN, time_out: self.SLEEP,
+                            a_down : self.AUTORUN},
                 self.RUN: {left_down : self.IDLE, right_down : self.IDLE, left_up : self.IDLE, right_up : self.IDLE},
-                self.AUTORUN: {}
+                self.AUTORUN: {time_out: self.IDLE}
             }
         )
 
