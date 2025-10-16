@@ -37,7 +37,7 @@ class AutoRun:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir * 20
+        self.boy.x += self.boy.dir * 30
         if get_time() - self.boy.wait_time > 5:
             self.boy.state_machine.handle_state_event(('TIME_OUT', None))
         if self.boy.x > 750:
