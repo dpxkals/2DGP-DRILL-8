@@ -1,5 +1,5 @@
 from pico2d import load_image, get_time
-from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT
+from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT, SDLK_a
 
 from state_machine import StateMachine
 
@@ -19,6 +19,9 @@ def left_down(e): # e가 left key input인지를 확인 T/F
 def left_up(e): # e가 left key up input인지를 확인 T/F
     return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_LEFT
 
+def a_down(e): # e가 a key input인지를 확인 T/F
+    return e[0] == 'INPUT' and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_a
+
 class AutoRun:
 
     def __init__(self, boy):
@@ -29,6 +32,7 @@ class AutoRun:
         #     self.boy.dir = self.boy.face_dir =1
         # elif left_down(e) or right_up(e):
         #     self.boy.dir = self.boy.face_dir = -1
+        a_down(e)
         pass
 
     def exit(self, e):
