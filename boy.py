@@ -32,6 +32,7 @@ class AutoRun:
         #     self.boy.dir = self.boy.face_dir =1
         # elif left_down(e) or right_up(e):
         #     self.boy.dir = self.boy.face_dir = -1
+        self.boy.wait_time = get_time()
         a_down(e)
         pass
 
@@ -41,6 +42,8 @@ class AutoRun:
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 5
+        if get_time() - self.boy.wait_time > 5:
+            self.boy.state_machine.handle_state_event(('TIME_OUT', None))
 
     def draw(self):
         if self.boy.face_dir == 1: # right
