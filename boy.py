@@ -141,7 +141,8 @@ class Boy:
                             left_down : self.RUN, right_down : self.RUN, time_out: self.SLEEP,
                             a_down : self.AUTORUN},
                 self.RUN: {left_down : self.IDLE, right_down : self.IDLE, left_up : self.IDLE, right_up : self.IDLE},
-                self.AUTORUN: {time_out: self.IDLE}
+                self.AUTORUN: {time_out: self.IDLE,
+                               left_down : self.RUN, right_down : self.RUN,}
             }
         )
 
