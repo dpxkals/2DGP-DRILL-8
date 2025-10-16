@@ -19,7 +19,6 @@ def handle_events():
             boy.handle_event(event)
 
 
-
 def reset_world():
     global world
     global boy
